@@ -7,61 +7,53 @@
   <style>
     :root{
       --bg:#0b1220;
-      --card:#0f1724;
       --btn:#111827;
       --muted:#a8b3c0;
-      --accent:#4f46e5;
-      --radius:10px;
-      --footer-height:56px;
+      --footer-height:56px; /* عدّل ارتفاع الفوتر هنا إذا رغبت */
     }
 
-    /* اجعل الجسم حاوية فليكس عمودية حتى نتمكن من وضع الفوتر في الأسفل تلقائياً */
-    html,body{
-      height:100%;
-      margin:0;
-      padding:0;
+    /* إعدادات عامة */
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html,body{height:100%;}
+    body{
       font-family: "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
       background:var(--bg);
       color:#e6eef8;
       -webkit-font-smoothing:antialiased;
       -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      flex-direction:column;
-      min-height:100vh;
-      box-sizing:border-box;
+      line-height:1.35;
     }
 
-    /* الحاوية الخارجية تأخذ المساحة المتبقية (flex:1) */
-    .wrap{
-      flex:1;
-      display:flex;
-      align-items:stretch;
-      justify-content:center;
+    /* المحتوى الرئيسي — نضيف padding-bottom مساوي لارتفاع الفوتر
+       حتى لا يغطيه الفوتر عند التمرير */
+    main.site-main{
+      min-height: calc(100vh - var(--footer-height));
       padding:24px;
+      padding-bottom: calc(24px + var(--footer-height));
+      display:flex;
+      justify-content:center;
       box-sizing:border-box;
     }
 
-    /* الحاوية الداخلية */
     .container{
       width:100%;
       max-width:420px;
       display:flex;
       flex-direction:column;
-      flex:1; /* تسمح للـ main بالتمدد داخل wrap */
-      box-sizing:border-box;
+      min-height:0;
     }
 
     header{padding-top:4px}
     h1{margin:0 0 8px 0;font-size:32px;text-align:center;font-weight:700}
 
-    /* المنطقة الوسطى تتوسّط المحتوى عموديًا وأفقيًا */
+    /* المساحة الوسطى تتوسّط القائمة */
     .middle{
       flex:1;
       display:flex;
-      align-items:center;
-      justify-content:center;
+      align-items:center;      /* توسيط عمودي */
+      justify-content:center;  /* توسيط أفقي */
       padding:0 6px;
-      box-sizing:border-box;
+      min-height:0;
     }
 
     nav.list{
@@ -70,21 +62,34 @@
       gap:12px;
       width:100%;
       padding:0 6px;
-      box-sizing:border-box;
       max-width:360px;
+      box-sizing:border-box;
     }
 
     .btn{
-      display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 14px;border-radius:12px;background:var(--btn);color:inherit;
-      border:1px solid rgba(255,255,255,0.03);justify-content:space-between;user-select:none;transition:none;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius:12px;
+      background:var(--btn);
+      color:inherit;
+      border:1px solid rgba(255,255,255,0.03);
+      justify-content:space-between;
+      user-select:none;
+      transition:none;
     }
     .btn:focus{outline:2px solid rgba(79,70,229,0.18);outline-offset:2px}
-        .label{font-size:20px; font-weight:600}
-    .icon{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:18px}
+    .label{font-weight:600; font-size:20px; line-height:1.1;}
+    .icon{display:inline-grid;place-items:center;min-width:50px;min-height:50px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:20px}
 
-    /* فوتر ثابت ضمن التخطيط (ليس position:fixed) — سيبقى أسفل الصفحة عندما لا يوجد محتوى إضافي */
+    /* الفوتر ثابت دائماً في أسفل نافذة العرض */
     footer.site-footer{
-      /* لا position:fixed هنا */
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
       height:var(--footer-height);
       display:flex;
       align-items:center;
@@ -93,22 +98,20 @@
       text-align:center;
       color:var(--muted);
       font-size:14px;
-      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
-      box-sizing:border-box;
-      /* إذا أردت ظل خفيف لتفريقه عن المحتوى: */
-      /* box-shadow: 0 -6px 14px rgba(0,0,0,0.25); */
+      z-index:1000;
     }
 
     @media (max-width:420px){
       .container{padding:0 8px}
-      .icon{min-width:40px;min-height:40px}
+      .icon{min-width:44px;min-height:44px;font-size:18px}
       h1{font-size:28px}
+      .label{font-size:18px}
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <main class="container" role="main" aria-labelledby="title">
+  <main class="site-main" role="main" aria-labelledby="title">
+    <div class="container">
       <header>
         <h1 id="title">برنامج المراجعة</h1>
       </header>
@@ -140,8 +143,8 @@
           </a>
         </nav>
       </div>
-    </main>
-  </div>
+    </div>
+  </main>
 
   <footer class="site-footer" role="contentinfo">
     إعداد الأستاذ: علي حسين
