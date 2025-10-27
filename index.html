@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>برنامج المراجعة</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1724;
+      --btn:#111827;
+      --muted:#a8b3c0;
+      --accent:#4f46e5;
+      --radius:10px;
+      --footer-height:56px;
+    }
+
+    /* اجعل الجسم حاوية فليكس عمودية حتى نتمكن من وضع الفوتر في الأسفل تلقائياً */
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      font-family: "Segoe UI", Tahoma, Arial, "Noto Sans Arabic", sans-serif;
+      background:var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+      box-sizing:border-box;
+    }
+
+    /* الحاوية الخارجية تأخذ المساحة المتبقية (flex:1) */
+    .wrap{
+      flex:1;
+      display:flex;
+      align-items:stretch;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    /* الحاوية الداخلية */
+    .container{
+      width:100%;
+      max-width:420px;
+      display:flex;
+      flex-direction:column;
+      flex:1; /* تسمح للـ main بالتمدد داخل wrap */
+      box-sizing:border-box;
+    }
+
+    header{padding-top:4px}
+    h1{margin:0 0 8px 0;font-size:32px;text-align:center;font-weight:700}
+
+    /* المنطقة الوسطى تتوسّط المحتوى عموديًا وأفقيًا */
+    .middle{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 6px;
+      box-sizing:border-box;
+    }
+
+    nav.list{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      width:100%;
+      padding:0 6px;
+      box-sizing:border-box;
+      max-width:360px;
+    }
+
+    .btn{
+      display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px 14px;border-radius:12px;background:var(--btn);color:inherit;
+      border:1px solid rgba(255,255,255,0.03);justify-content:space-between;user-select:none;transition:none;
+    }
+    .btn:focus{outline:2px solid rgba(79,70,229,0.18);outline-offset:2px}
+    .label{font-weight:600}
+    .icon{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:8px;background:rgba(255,255,255,0.02);font-size:18px}
+
+    /* فوتر ثابت ضمن التخطيط (ليس position:fixed) — سيبقى أسفل الصفحة عندما لا يوجد محتوى إضافي */
+    footer.site-footer{
+      /* لا position:fixed هنا */
+      height:var(--footer-height);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 12px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      box-sizing:border-box;
+      /* إذا أردت ظل خفيف لتفريقه عن المحتوى: */
+      /* box-shadow: 0 -6px 14px rgba(0,0,0,0.25); */
+    }
+
+    @media (max-width:420px){
+      .container{padding:0 8px}
+      .icon{min-width:40px;min-height:40px}
+      h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="container" role="main" aria-labelledby="title">
+      <header>
+        <h1 id="title">برنامج المراجعة</h1>
+      </header>
+
+      <div class="middle">
+        <nav class="list" aria-label="قائمة البرامج">
+          <a class="btn" href="https://ali78532.github.io/all_isqatat/" target="_blank" rel="noopener" aria-label="جميع الاسقاطات والتعاريف">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="icon" aria-hidden="true">📚</div>
+              <div class="label">جميع الاسقاطات والتعاريف</div>
+            </div>
+            <div aria-hidden="true">›</div>
+          </a>
+
+          <a class="btn" href="https://ali78532.github.io/all_match/" target="_blank" rel="noopener" aria-label="جميع التوصيلات">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="icon" aria-hidden="true">🔗</div>
+              <div class="label">جميع التوصيلات</div>
+            </div>
+            <div aria-hidden="true">›</div>
+          </a>
+
+          <a class="btn" href="https://ali78532.github.io/All_maaksat/" target="_blank" rel="noopener" aria-label="جميع المعاكسات">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="icon" aria-hidden="true">🔁</div>
+              <div class="label">جميع المعاكسات</div>
+            </div>
+            <div aria-hidden="true">›</div>
+          </a>
+        </nav>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    إعداد الأستاذ: علي حسين
+  </footer>
+</body>
+</html>
